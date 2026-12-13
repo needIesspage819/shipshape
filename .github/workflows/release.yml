@@ -1,0 +1,57 @@
+name: Publish Shipshape 1.2.2
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shipshape-release-1-2-2
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Package and validate the Claude plugin
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=shipshape/ --output="$RUNNER_TEMP/shipshape.zip" HEAD .claude-plugin/plugin.json assets skills README.md LICENSE CHANGELOG.md TESTING.md
+          python - <<'PY'
+          import json, os, zipfile
+          from pathlib import PurePosixPath
+          with zipfile.ZipFile(os.path.join(os.environ["RUNNER_TEMP"], "shipshape.zip")) as z:
+              assert z.testzip() is None
+              names = z.namelist()
+              assert all(not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts for n in names)
+              m = json.loads(z.read("shipshape/.claude-plugin/plugin.json"))
+              assert m["name"] == "shipshape" and m["version"] == "1.2.2"
+              assert z.read("shipshape/" + m["icon"].removeprefix("./")).startswith(b"\x89PNG\r\n\x1a\n")
+              assert "shipshape/skills/shipshape/SKILL.md" in names
+              assert not any(n.endswith(".zip") for n in names)
+              coverage = z.read("shipshape/skills/shipshape/references/coverage.md").decode()
+              import re
+              assert len(re.findall(r"^\| \d+ \|", coverage, re.M)) == 43
+          PY
+      - name: Publish v1.2.2 with the installable ZIP
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.2.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it untouched."
+            exit 0
+          fi
+          gh release create v1.2.2 "$RUNNER_TEMP/shipshape.zip#Shipshape plugin ZIP" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Shipshape v1.2.2" --notes "First public GitHub distribution. Includes the Claude plugin manifest, 43 game-development tips, 15 workflow modes, lighthouse icon, and instructions for Claude Desktop, web, and Claude Code. Download shipshape.zip and upload it through Customize > Plugins, or install from the repository marketplace. Independent plugin; not an Anthropic-approved directory listing." --latest
