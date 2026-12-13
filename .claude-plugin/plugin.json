@@ -1,0 +1,21 @@
+{
+  "name": "shipshape",
+  "version": "1.2.2",
+  "description": "A game-development skill that challenges weak ideas, helps plan and build features, improves game feel, diagnoses bugs, reduces context waste, verifies tests, and prepares games for release.",
+  "author": {
+    "name": "Already Airborne"
+  },
+  "icon": "./assets/listing-icon.png",
+  "displayName": "Shipshape",
+  "license": "MIT",
+  "keywords": [
+    "game-development",
+    "game-design",
+    "playtesting",
+    "debugging",
+    "unreal-engine",
+    "unity",
+    "godot",
+    "roblox"
+  ]
+}

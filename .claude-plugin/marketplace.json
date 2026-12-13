@@ -1,0 +1,12 @@
+{
+  "name": "shipshape-marketplace",
+  "owner": {
+    "name": "Already Airborne"
+  },
+  "plugins": [
+    {
+      "name": "shipshape",
+      "source": "./"
+    }
+  ]
+}
