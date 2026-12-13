@@ -1,6 +1,6 @@
 # Shipshape
 
-![Shipshape lighthouse logo](assets/logo.png)
+<p align="center"><img src="assets/listing-icon.png" width="220" alt="Shipshape lighthouse logo"></p>
 
 **Build better games, not just more code.**
 
