@@ -10,9 +10,32 @@ Designed for developers working with engines such as Unreal Engine, Unity, Godot
 
 ## Install
 
+### Claude Desktop / web — no terminal required
+
+**Recommended: install from the Shipshape marketplace.**
+
+1. Open Claude Desktop (Windows or macOS), or [Claude on the web](https://claude.ai/customize). Open **Customize** in the sidebar.
+2. Select **Plugins**, then click **Add** → **Add marketplace**.
+3. Choose the repository option and paste:
+
+   ```text
+   needIesspage819/shipshape
+   ```
+
+4. Add the marketplace. Find **Shipshape** in your plugins' **Discover** tab, then select **Add** (or **Install**).
+5. Make sure the plugin is enabled. Start a conversation and ask `Use Shipshape: help`, or select the Shipshape skill from the `/` or `+` menu. In Cowork, you can also use `/shipshape:shipshape help`.
+
+If your Claude interface separates Chat and Cowork, switch to Cowork before opening Customize if you intend to work on local game files. Access to those files and tools depends on your host and permissions.
+
+**Alternative: install a ZIP.**
+
+Download the packaged ZIP from [Releases](https://github.com/needIesspage819/shipshape/releases). The [repository source ZIP](https://github.com/needIesspage819/shipshape/archive/refs/heads/main.zip) is also available. In Claude's **Customize → Plugins → Add** menu, choose the custom plugin upload option if available, select the ZIP **without extracting it**, then enable Shipshape. If upload is unavailable, try the marketplace method above. Organization settings may restrict both methods.
+
+See [Claude's official plugin installation guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) for current UI details.
+
 ### Claude directory
 
-If Shipshape becomes available in the Claude directory, install it from the listing in Claude. The directory version is subject to Anthropic's review. This repository is an independent project, not an official Anthropic product.
+Shipshape is independently distributed through this GitHub repository. An official directory listing is subject to Anthropic's review; do not confuse adding the GitHub marketplace with approval in the official directory.
 
 ### Claude Code — GitHub marketplace
 
